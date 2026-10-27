@@ -1,0 +1,346 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body.auth-body {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    background: #edf5ff;
+}
+
+.auth-container {
+    width: 1050px;
+    max-width: 100%;
+    min-height: 600px;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 46% 54%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+}
+
+/* LEFT PANEL */
+
+.left-panel {
+    background: #1c5aa8;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 45px 48px;
+    min-width: 0;
+}
+
+.left-panel h2 {
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+.left-panel > p {
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.96;
+}
+
+/* FORM */
+
+#loginForm {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.credentials-section,
+.otp-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* EMAIL AND PASSWORD */
+
+.credentials-section input {
+    display: block;
+    width: 100%;
+    height: 56px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 0 18px;
+    font-size: 15px;
+    color: #222;
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.credentials-section input::placeholder {
+    color: #999;
+}
+
+.credentials-section input:focus {
+    border-color: #80b5ff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+/* BUTTONS */
+
+#loginForm button {
+    width: 100%;
+    min-height: 54px;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 16px;
+    background: #fff;
+    color: #0d6efd;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+#loginForm button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#loginForm button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* OTP SECTION */
+
+.otp-section > p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 4px;
+}
+
+.otp-inputs {
+    display: flex;
+    justify-content: space-between;
+    gap: 9px;
+    width: 100%;
+    margin: 6px 0 10px;
+}
+
+.otp-inputs .otp-digit {
+    width: 100%;
+    min-width: 0;
+    height: 58px;
+    flex: 1;
+    border: 2px solid #d7e4f5;
+    border-radius: 12px;
+    background: #fff;
+    color: #1c5aa8;
+    text-align: center;
+    font-size: 23px;
+    font-weight: 700;
+    outline: none;
+    padding: 0;
+    caret-color: #1c5aa8;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.otp-inputs .otp-digit:focus {
+    border-color: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.otp-inputs .otp-digit:not(:placeholder-shown) {
+    border-color: #fff;
+}
+
+#loginForm button.back-button {
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: #fff;
+    font-size: 14px;
+}
+
+/* STATUS MESSAGE */
+
+#statusMessage {
+    min-height: 0;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#statusMessage:empty {
+    display: none;
+}
+
+/* CREATE ACCOUNT */
+
+.left-panel .switch {
+    margin-top: 28px;
+    font-size: 14px;
+}
+
+.switch a {
+    color: #fff;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* RIGHT PANEL */
+
+.login-right {
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    min-width: 0;
+}
+
+.login-right img {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    max-height: 550px;
+    object-fit: contain;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    body.auth-body {
+        padding: 20px;
+    }
+
+    .auth-container {
+        width: 520px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+    }
+
+    .login-right {
+        display: none;
+    }
+
+    .left-panel {
+        padding: 42px 36px;
+    }
+
+    .left-panel h2 {
+        font-size: 38px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 500px) {
+    body.auth-body {
+        padding: 12px;
+        align-items: center;
+    }
+
+    .auth-container {
+        width: 100%;
+        border-radius: 20px;
+    }
+
+    .left-panel {
+        padding: 32px 22px;
+    }
+
+    .left-panel h2 {
+        font-size: 32px;
+    }
+
+    #loginForm {
+        margin-top: 20px;
+        gap: 14px;
+    }
+
+    .credentials-section,
+    .otp-section {
+        gap: 12px;
+    }
+
+    .credentials-section input {
+        height: 53px;
+        font-size: 14px;
+    }
+
+    #loginForm button {
+        min-height: 52px;
+        font-size: 15px;
+    }
+
+    .otp-inputs {
+        gap: 6px;
+    }
+
+    .otp-inputs .otp-digit {
+        height: 49px;
+        border-radius: 9px;
+        font-size: 20px;
+    }
+
+    .left-panel .switch {
+        margin-top: 24px;
+    }
+}
+
+/* OTP RESEND TIMER */
+
+.resend-timer {
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    font-size: 11px !important;
+    line-height: 1.5;
+    margin: 0 !important;
+    opacity: 1 !important;
+}
+
+#loginForm button.resend-button {
+    min-height: auto;
+    width: auto;
+    align-self: center;
+    padding: 2px 8px;
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    text-decoration: underline;
+    border: none;
+    box-shadow: none;
+}
+
+#loginForm button.resend-button:hover:not(:disabled) {
+    transform: none;
+    box-shadow: none;
+    opacity: 0.8;
+}
+
+#loginForm button.resend-button[hidden] {
+    display: none !important;
+}

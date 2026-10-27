@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | FixItNow</title>
+
+    <link rel="stylesheet" href="css/edit-profile.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="edit-container">
+
+        <h2>Edit Profile</h2>
+
+        <!-- PROFILE IMAGE -->
+
+        <div class="image-upload-box">
+
+            <label for="imageUpload" class="image-label">
+
+                <div id="previewBox" class="preview-box">
+
+                    +
+
+                </div>
+
+                <span>Upload Photo</span>
+
+            </label>
+
+            <input type="file" id="imageUpload" accept="image/*" hidden>
+
+        </div>
+
+        <!-- FORM -->
+
+        <div class="form-grid">
+
+            <!-- NAME -->
+
+            <div class="input-group">
+
+                <label>Full Name</label>
+
+                <input id="name" placeholder="Enter full name">
+
+            </div>
+
+            <!-- PHONE -->
+
+            <div class="input-group">
+
+                <label>Phone Number</label>
+
+                <input id="phone" placeholder="Phone Number">
+
+            </div>
+
+            <!-- LOCATION -->
+
+            <div class="input-group full-width">
+
+                <label>Location</label>
+
+                <div class="location-field">
+
+                    <input id="area" placeholder="Area / Current Location">
+
+                    <button type="button" id="detectLocationBtn">
+
+                        <i class="fa-solid fa-location-crosshairs"></i>
+
+                        Detect My Location
+
+                    </button>
+
+                </div>
+
+                <!-- HIDDEN LAT LNG -->
+
+                <input type="hidden" id="providerLat">
+
+                <input type="hidden" id="providerLng">
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="input-group">
+
+                <label>Email</label>
+
+                <input id="email" disabled>
+
+            </div>
+
+            <!-- EXPERIENCE -->
+
+            <div class="input-group">
+
+                <label>Experience</label>
+
+                <input id="experience" placeholder="Years of Experience">
+
+            </div>
+
+            <!-- SERVICE -->
+
+            <div class="input-group full-width">
+
+                <label>Service</label>
+
+                <select id="service">
+
+                    <option>Electrician</option>
+
+                    <option>Plumber</option>
+
+                    <option>Tutor</option>
+
+                    <option>Mechanic</option>
+
+                    <option>Painter</option>
+
+                    <option>Carpenter</option>
+
+                    <option>AC Repair</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- SAVE BUTTON -->
+
+        <button onclick="saveChanges()" class="save-btn">
+
+            Save Changes
+
+        </button>
+
+    </div>
+
+    <script type="module" src="js/edit-profile.js"></script>
+
+</body>
+
+</html>
+
+
+
+
+
+ <script type="module">
+
+        import {
+            setupAuthButton
+        }
+            from "./js/app.js";
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                setupAuthButton();
+
+            }
+        );
+
+    </script>
+
+    <!-- =========================
+         DASHBOARD + ADMIN CONTROL
+    ========================== -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                const loggedUser =
+                    JSON.parse(
+                        sessionStorage.getItem(
+                            "loggedInUser"
+                        )
+                    );
+
+                const dashboardLink =
+                    document.getElementById(
+                        "dashboardLink"
+                    );
+
+                const adminLink =
+                    document.getElementById(
+                        "adminLink"
+                    );
+
+                if (!loggedUser) {
+
+                    dashboardLink.style.display =
+                        "none";
+
+                    adminLink.style.display =
+                        "none";
+
+                    return;
+
+                }
+
+                /* =========================
+                   USER DASHBOARD
+                ========================= */
+
+                if (
+                    loggedUser.role === "user"
+                ) {
+
+                    dashboardLink.style.display =
+                        "inline-block";
+
+                    dashboardLink.href =
+                        "user.html";
+
+                }
+
+                /* =========================
+                   PROVIDER DASHBOARD
+                ========================= */
+
+                else if (
+                    loggedUser.role === "provider"
+                ) {
+
+                    dashboardLink.style.display =
+                        "inline-block";
+
+                    dashboardLink.href =
+                        "provider-dashboard.html";
+
+                }
+
+                /* =========================
+                   ADMIN DASHBOARD
+                ========================= */
+
+                else if (
+                    loggedUser.role === "admin"
+                ) {
+
+                    adminLink.style.display =
+                        "inline-block";
+
+                }
+
+            }
+        );
+
+    </script>
+
+    <!-- =========================
+         REALTIME COUNTS
+    ========================== -->
+
+    <script type="module">
+
+        import { db }
+            from "./js/firebase.js";
+
+        import {
+
+            collection,
+            query,
+            where,
+            onSnapshot
+
+        }
+
+            from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                const loggedUser =
+                    JSON.parse(
+                        sessionStorage.getItem(
+                            "loggedInUser"
+                        )
+                    );
+
+                if (!loggedUser) return;
+
+                /* =========================
+                   NOTIFICATION COUNT
+                ========================= */
+
+                const notificationCount =
+                    document.getElementById(
+                        "notificationCount"
+                    );
+
+                const notificationQuery =
+                    query(
+
+                        collection(
+                            db,
+                            "notifications"
+                        ),
+
+                        where(
+                            "to",
+                            "==",
+                            String(
+                                loggedUser.email
+                            )
+                                .trim()
+                        ),
+
+                        where(
+                            "read",
+                            "==",
+                            false
+                        )
+
+                    );
+
+                onSnapshot(
+                    notificationQuery,
+                    (snapshot) => {
+
+                        const count =
+                            snapshot.size;
+
+                        if (count > 0) {
+
+                            notificationCount.style.display =
+                                "flex";
+
+                            notificationCount.innerText =
+                                count;
+
+                        }
+
+                        else {
+
+                            notificationCount.style.display =
+                                "none";
+
+                        }
+
+                    }
+                );
+
+                /* =========================
+                   MESSAGE COUNT
+                ========================= */
+
+                const messageCount =
+                    document.getElementById(
+                        "messageCount"
+                    );
+
+                const conversationQuery =
+                    query(
+
+                        collection(
+                            db,
+                            "users",
+                            loggedUser.email,
+                            "conversations"
+                        )
+
+                    );
+
+                onSnapshot(
+                    conversationQuery,
+                    (snapshot) => {
+
+                        let unread = 0;
+
+                        snapshot.forEach((doc) => {
+
+                            const data =
+                                doc.data();
+
+                            unread +=
+                                data.unread || 0;
+
+                        });
+
+                        if (unread > 0) {
+
+                            messageCount.style.display =
+                                "flex";
+
+                            messageCount.innerText =
+                                unread;
+
+                        }
+
+                        else {
+
+                            messageCount.style.display =
+                                "none";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+    <!-- =========================
+         AI BUTTON
+    ========================== -->
+
+    <a href="ai-assistant.html" class="ai-float-btn">
+
+        🤖
+
+    </a>

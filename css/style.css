@@ -1,0 +1,1408 @@
+/* =========================
+   ROOT THEME (CLEAN DARK)
+   ========================= */
+:root {
+  --bg: #b7d7f5;                 /* light blue page background */
+  --card: rgba(255,255,255,0.45); /* glass white-blue cards */
+  --primary: #0f172a;           /* dark navy text */
+  --secondary: #475569;         /* soft gray-blue text */
+  --border: rgba(255,255,255,0.35);
+
+  --accent: #41bbf0;            /* sky blue accent */
+
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+/* =========================
+   GLOBAL RESET
+   ========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--primary);
+  min-height: 100vh;
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.navbar a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.navbar a:hover {
+  color: #cddded;
+}
+
+/* Navbar Button */
+.navbar .btn {
+  background: var(--primary);
+  color: var(--bg);
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+/* =========================
+   HERO SECTION
+   ========================= */
+/* =========================
+   HERO SECTION
+   ========================= */
+   .navbar{
+  background-color: rgb(18, 136, 233);
+}
+.logo{
+  color:white;
+}
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 140px 20px 100px;
+
+  background:
+    linear-gradient(
+      rgba(167, 209, 231, 0.7),
+      rgba(154, 214, 226, 0.7)
+    ),
+    url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1600&auto=format&fit=crop");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 15px;
+  color:  rgb(18, 136, 233);
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+@media (max-width: 768px) {
+
+  .hero {
+    padding: 110px 20px 80px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+}
+/* =========================
+   SERVICES GRID
+   ========================= */
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 👈 FIXED 3 CARDS */
+  gap: 25px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* =========================
+   SERVICE CARD (HOME)
+   ========================= */
+.services .card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 30px 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.services .card:hover {
+  transform: translateY(-8px);
+  border-color: #2189de;
+}
+
+.services .card h3 {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+/* =========================
+   PROFILE CARD (SERVICE PAGE)
+   ========================= */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  width: 100%;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #2f9ccb;
+}
+
+/* User Icon */
+.avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 10px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Text */
+.card h3 {
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--secondary);
+  margin: 4px 0;
+}
+
+/* =========================
+   BUTTONS
+   ========================= */
+.btn-container {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Call */
+.call-btn {
+  background: var(--success);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.call-btn:hover {
+  transform: scale(1.05);
+}
+
+/* WhatsApp */
+.whatsapp-btn {
+  background: #25d366;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+/* Delete */
+.delete-btn {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.delete-btn:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   AUTH FORM
+   ========================= */
+.auth-form {
+  max-width: 400px;
+  margin: 60px auto;
+  background: var(--card);
+  padding: 30px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-form input,
+.auth-form select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--primary);
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  outline: none;
+  border-color: #2ba4c9;
+}
+
+/* Button */
+.auth-form button {
+  background: var(--primary);
+  color: var(--bg);
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.auth-form button:hover {
+  opacity: 0.9;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .card {
+    width: 100%;
+  }
+}
+/* Fix category text + icon color */
+.services .card {
+  color: #0f81be;   /* makes text + emoji white */
+}
+/* Remove underline from all links */
+a {
+  text-decoration: none;
+}
+/* ===== AUTH BACKGROUND ===== */
+.auth-body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: radial-gradient(circle at 20% 30%, #57b9cf, transparent),
+              radial-gradient(circle at 80% 70%, #4dbedd, transparent),
+              #0d1117;
+}
+
+/* ===== LOGIN BOX ===== */
+.auth-container {
+ 
+  width: 300px;
+  padding: 18px 16px;
+  border-radius: 10px;
+  border: 1px solid #30363d;
+  background: rgba(22, 27, 34, 0.85);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+/* ===== TEXT ===== */
+.auth-container h2 {
+  margin-bottom: 8px;
+}
+
+.auth-container p {
+  color: #165bc9;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* ===== FORM ===== */
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+gap: 5px;
+}
+
+/* ===== INPUTS ===== */
+.auth-container input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #303b3d;
+  background: #0d1117;
+  color: #c9d1d9;
+}
+
+.auth-container input::placeholder {
+  color: #6e7681;
+}
+
+/* ===== BUTTON ===== */
+.auth-container button {
+  padding: 9px;
+  background: linear-gradient(135deg, #58a6ff, #1f6feb);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===== LINK ===== */
+.switch {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+/* Page layout */
+.page {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.page h1 {
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+/* Services grid */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Card design */
+.card {
+  background: #55acd8;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Top section */
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  font-size: 28px;
+}
+
+.area {
+  color: #8b949e;
+  font-size: 13px;
+}
+
+.exp {
+  margin: 12px 0;
+  color: #c9d1d9;
+  font-size: 14px;
+}
+
+/* Buttons */
+.btn-container {
+  display: flex;
+  gap: 10px;
+}
+
+.call-btn {
+  flex: 1;
+  background: #1f9d55;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.whatsapp-btn {
+  flex: 1;
+  background: #25D366;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Empty state */
+.empty {
+  color: #8b949e;
+}
+
+.page {
+  padding-top: 100px;
+}
+/* 🔍 Search box */
+.search-box {
+  margin: 20px auto;
+  display: block;
+  padding: 10px;
+  width: 300px;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  background: #0d1117;
+  color: #c9d1d9;
+}
+
+/* 🗑 Delete button */
+.delete-btn {
+  background: #f85149;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ⭐ stars */
+.star {
+  font-size: 18px;
+  color: #444;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.star:hover {
+  transform: scale(1.2);
+}
+
+/* ⭐ filled stars */
+.star.filled {
+  color: gold;
+}
+
+.review-form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.review-form textarea {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: white;
+}
+
+.review-form button {
+  background: var(--accent);
+  color: white;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.review-btn {
+  flex: 1;
+  background: #3b82f6;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* =========================
+   REVIEW SUBMIT BUTTON
+   ========================= */
+.submit-btn {
+  background: #58a6ff; /* solid color (no delay issue) */
+  color: black; /* visible text at start */
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+}
+
+.submit-btn:hover {
+  background: #1f6feb;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(88, 166, 255, 0.5);
+}
+
+.submit-btn:active {
+  transform: scale(0.98);
+}
+.submit-btn {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.card-link {
+  text-decoration: none;
+  color: inherit;
+}
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* ===== PROFILE AVATAR ===== */
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #58a6ff, #1f6feb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: 18px;
+}
+
+/* ===== BADGE ===== */
+.badge {
+  margin-top: 10px;
+  display: inline-block;
+  background: gold;
+  color: black;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #30363d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar span {
+  color: white;
+  font-weight: bold;
+}
+/* ===== PROFILE PAGE ===== */
+.profile-box {
+  max-width: 400px;
+  margin: auto;
+  background: var(--card);
+  padding: 25px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.profile-top {
+  margin-bottom: 20px;
+}
+
+.profile-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #30363d;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-img span {
+  font-size: 28px;
+  color: white;
+}
+
+.profile-info {
+  text-align: left;
+  margin-top: 15px;
+}
+
+.profile-info p {
+  margin: 8px 0;
+  color: var(--secondary);
+}
+
+.edit-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* ===== EDIT FORM ===== */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.edit-form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--primary);
+}
+
+/* 🔥 NEW CARD STYLE */
+.card {
+  text-align: center;
+  padding: 20px;
+}
+
+/* 👤 IMAGE */
+.card-img {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #30363d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-img span {
+  font-size: 28px;
+  color: white;
+  font-weight: bold;
+}
+
+/* ✨ BADGE */
+.badge {
+  margin-top: 8px;
+  font-size: 12px;
+  background: gold;
+  color: black;
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+}
+/* 🔥 FORCE 3 CARDS PER ROW (FINAL FIX) */
+.services {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 25px !important;
+  max-width: 1100px !important;
+  margin: 40px auto !important;
+}
+
+/* 📱 RESPONSIVE FIX */
+@media (max-width: 900px) {
+  .services {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .services {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ❌ REMOVE LINK PURPLE + UNDERLINE */
+.card-link,
+.card-link:visited,
+.card-link:hover {
+  text-decoration: none !important;
+  color: inherit !important;
+}
+/* CHAT BOX */
+.chat-box {
+  max-width: 600px;
+  margin: 20px auto;
+  height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  background: #0d1117;
+}
+
+/* MESSAGE */
+.msg {
+  margin: 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+  max-width: 70%;
+}
+
+.msg p {
+  margin: 0;
+}
+
+/* MY MESSAGE */
+.msg.me {
+  background: #1f6feb;
+  color: white;
+  margin-left: auto;
+  text-align: right;
+}
+
+/* OTHER MESSAGE */
+.msg.other {
+  background: #30363d;
+  color: white;
+}
+
+/* TIME */
+.msg span {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+/* INPUT */
+.chat-input {
+  display: flex;
+  max-width: 600px;
+  margin: auto;
+  gap: 10px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  background: #0d1117;
+  color: white;
+}
+
+.chat-input button {
+  padding: 10px 15px;
+  background: #58a6ff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.msg-time {
+  font-size: 10px;
+  opacity: 0.6;
+  margin-top: 3px;
+  text-align: right;
+}/* profile image */
+.card-img {
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.profile-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* fallback avatar */
+.avatar {
+  width: 100%;
+  height: 100%;
+  background: #4f46e5;
+  color: white;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.profile-card {
+  background: #1e1e2f;
+  padding: 30px;
+  border-radius: 20px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.profile-card img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.profile-card h2 {
+  color: white;
+}
+
+.profile-card p {
+  color: #ccc;
+  margin: 6px 0;
+}
+.btn-group {
+  margin-top: 15px;
+  display: grid;
+  flex-wrap: wrap;        /* ⭐ important */
+  gap: 10px;      
+  grid-template-columns: 1fr 1fr;         /* spacing between buttons */
+  justify-content: center;
+}
+
+.btn-group {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;        /* ⭐ important */
+  gap: 10px;              /* spacing between buttons */
+  justify-content: center;
+}
+
+.call { background: #2ecc71; }
+.whatsapp { background: #25D366; }
+.review { background: #3498db;grid-column: span 2; }
+.edit { background: #f39c12; margin-top:15px; width:100%; }
+input, select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  background: #2c2c3a;
+  color: white;
+}
+.card {
+  background: #1c1c2b;
+  padding: 20px;
+  border-radius: 15px;
+
+  width: 100%;
+  max-width: 320px;
+
+  box-sizing: border-box;   /* ⭐ important */
+  overflow: hidden;         /* ⭐ stops overflow */
+}
+.btn {
+  width: 100%;          /* ⭐ full width inside grid */
+  padding: 10px;
+
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+
+  box-sizing: border-box;
+}
+/* 🌙 DARK BACKGROUND */
+.dark-body {
+  background: #0f0f1a;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #fff;
+}
+
+/* 🔝 NAVBAR */
+.navbar {
+  height: 70px;
+  background: #1c1c2b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.navbar .logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.navbar a {
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* 📦 CENTER CONTAINER */
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 70px);
+}
+
+/* 🪪 CARD */
+.profile-card {
+  background: #1c1c2b;
+  padding: 25px;
+  border-radius: 20px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* 🖼 PROFILE IMAGE */
+.profile-img {
+  width: 100px;
+  height: 100px;
+  margin: auto;
+  border-radius: 50%;
+  background: #4a90e2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  font-weight: bold;
+  overflow: hidden;
+}
+
+.profile-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 🧾 TEXT */
+.profile-card h2 {
+  margin: 15px 0 5px;
+  font-size: 22px;
+}
+
+.profile-card p {
+  margin: 5px 0;
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* 🔘 BUTTON GROUP */
+.profile-buttons {
+  display: flex;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.profile-buttons button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+/* 🎨 BUTTON COLORS */
+.call {
+  background: #4CAF50;
+}
+
+.whatsapp {
+  background: #25D366;
+}
+
+.review {
+  background: #00BCD4;
+}
+
+/* ✨ HOVER EFFECT */
+.profile-buttons button:hover {
+  opacity: 0.85;
+}
+
+/* ✏️ EDIT BUTTON */
+.edit-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px;
+  background: #ff9800;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.edit-btn:hover {
+  background: #e68900;
+}
+/* 📦 EDIT PAGE CONTAINER */
+.edit-container {
+  width: 340px;
+  margin: 60px auto;
+  background: #1c1c2b;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* 📝 TITLE */
+.edit-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* ✍️ INPUT FIELDS */
+.edit-container input,
+.edit-container select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #2a2a3d;
+  color: #fff;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 📂 FILE INPUT */
+.edit-container input[type="file"] {
+  padding: 8px;
+  background: #2a2a3d;
+  cursor: pointer;
+}
+
+/* ✨ PLACEHOLDER COLOR */
+.edit-container input::placeholder {
+  color: #aaa;
+}
+
+/* 🎯 SELECT DROPDOWN FIX */
+.edit-container select {
+  appearance: none;
+}
+
+/* 💾 SAVE BUTTON */
+.edit-container button {
+  width: 100%;
+  padding: 12px;
+  background: #ff9800;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* ✨ HOVER */
+.edit-container button:hover {
+  background: #e68900;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 400px) {
+  .edit-container {
+    width: 90%;
+    margin-top: 30px;
+  }
+}
+/* 📦 EDIT PAGE CONTAINER */
+.edit-container {
+  width: 340px;
+  margin: 60px auto;
+  background: #1c1c2b;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* 📝 TITLE */
+.edit-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* ✍️ INPUT FIELDS */
+.edit-container input,
+.edit-container select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  background: #2a2a3d;
+  color: #fff;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+/* 📂 FILE INPUT */
+.edit-container input[type="file"] {
+  padding: 8px;
+  background: #2a2a3d;
+  cursor: pointer;
+}
+
+/* ✨ PLACEHOLDER COLOR */
+.edit-container input::placeholder {
+  color: #aaa;
+}
+
+/* 🎯 SELECT DROPDOWN FIX */
+.edit-container select {
+  appearance: none;
+}
+
+/* 💾 SAVE BUTTON */
+.edit-container button {
+  width: 100%;
+  padding: 12px;
+  background: #ff9800;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* ✨ HOVER */
+.edit-container button:hover {
+  background: #e68900;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 400px) {
+  .edit-container {
+    width: 90%;
+    margin-top: 30px;
+  }
+}
+
+/* 📸 IMAGE UPLOAD */
+.image-upload-box {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.image-label {
+  cursor: pointer;
+  display: inline-block;
+}
+
+/* 🔲 PREVIEW BOX */
+.preview-box {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #2a2a3d;
+  color: #aaa;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-label span {
+  font-size: 12px;
+  color: #ccc;
+}
+.service-rating {
+  color: #ffb400;
+  font-weight: bold;
+  margin-top: 6px;
+}
+/* ✅ HOMEPAGE NAVBAR FIX */
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar nav a {
+  display: inline-block;
+}
+
+/* 📱 MOBILE FIX */
+@media (max-width: 768px) {
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .navbar nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+
+}
+/* ✅ STICKY NAVBAR FOR ALL PAGES */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+/* ✅ REDUCE GAP BELOW NAVBAR */
+.page {
+  padding-top: 30px !important;
+}
+
+.hero {
+  padding-top: 50px !important;
+}
+.profile-icon {
+  font-size: 20px;
+  color: white;
+  transition: 0.2s;
+}
+
+.profile-icon:hover {
+  color: #58a6ff;
+  transform: scale(1.1);
+}
+/* ⭐ RATING */
+.service-rating {
+  color: #ffb400;
+  font-weight: bold;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+/* 📝 REVIEW COUNT */
+.review-count {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* ✅ VERIFIED BADGE */
+.verified-badge {
+  display: inline-block;
+  margin-top: 10px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+  padding: 5px 10px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.navbar{
+  color: #00BCD4 !important;
+}
+

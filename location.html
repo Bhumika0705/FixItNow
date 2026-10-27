@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Select Location | FixItNow
+    </title>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="location.css">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- LEAFLET MAP -->
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+</head>
+
+<body>
+
+    <div class="location-container">
+
+        <div class="location-card">
+
+            <!-- TOP -->
+
+            <div class="location-top">
+
+                <div class="icon">
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                </div>
+
+                <h1>
+                    Choose Your Location
+                </h1>
+
+                <p>
+                    Detect your live location and find nearby trusted services
+                </p>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button id="detectBtn">
+
+                <i class="fa-solid fa-location-crosshairs"></i>
+
+                Detect Current Location
+
+            </button>
+
+            <!-- LOADER -->
+
+            <div id="loader" class="loader hidden">
+
+            </div>
+
+            <!-- MAP -->
+
+            <div id="map"></div>
+
+            <!-- ADDRESS -->
+
+            <div class="selected-location">
+
+                <h3>
+
+                    <i class="fa-solid fa-map-pin"></i>
+
+                    Selected Address
+
+                </h3>
+
+                <p id="selectedAddress">
+
+                    Detecting location...
+
+                </p>
+
+            </div>
+
+            <!-- COORDINATES -->
+
+            <div id="locationResult" class="location-result hidden">
+
+                <h3>
+
+                    <i class="fa-solid fa-earth-asia"></i>
+
+                    Coordinates
+
+                </h3>
+
+                <p id="coords"></p>
+
+            </div>
+
+            <!-- ERROR -->
+
+            <div id="errorBox" class="error-box hidden">
+
+            </div>
+
+            <!-- CONFIRM -->
+
+            <button id="confirmLocation">
+
+                <i class="fa-solid fa-check"></i>
+
+                Confirm Location
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- LEAFLET JS -->
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- JS -->
+
+    <script src="location.js"></script>
+
+</body>
+
+</html>

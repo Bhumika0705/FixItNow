@@ -1,0 +1,477 @@
+/* =========================================================
+   FIXITNOW — PROFESSIONAL SIGN UP PAGE
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background: #3486d9;
+    color: #172b4d;
+
+    /* No unnecessary page scrolling */
+    overflow: hidden;
+}
+
+/* =========================================================
+   MAIN CARD
+========================================================= */
+
+.auth-container {
+    width: 92%;
+    max-width: 1050px;
+
+    height: 88vh;
+    max-height: 650px;
+
+    margin: 6vh auto;
+
+    padding: 38px 55px;
+
+    background: #dbdfed;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 18px 50px rgba(20, 60, 100, 0.12);
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+}
+
+/* =========================================================
+   HEADING
+========================================================= */
+
+.auth-container h2 {
+    text-align: center;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #123d70;
+
+    margin-bottom: 6px;
+}
+
+/* =========================================================
+   SUBTITLE
+========================================================= */
+
+.auth-container > p {
+    text-align: center;
+
+    font-size: 13px;
+
+    color: #7b8998;
+
+    margin-bottom: 22px;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.auth-container form {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 11px 14px;
+}
+
+/* =========================================================
+   INPUTS + SELECT
+========================================================= */
+
+.auth-container input,
+.auth-container select {
+    width: 100%;
+    height: 42px;
+
+    padding: 0 13px;
+
+    border: 1px solid #dce5ee;
+
+    border-radius: 8px;
+
+    background: #f9fbfd;
+
+    color: #263b55;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.auth-container input::placeholder {
+    color: #98a5b3;
+    font-size: 13px;
+}
+
+/* =========================================================
+   FOCUS
+========================================================= */
+
+.auth-container input:focus,
+.auth-container select:focus {
+    background: #ffffff;
+
+    border-color: #1685dc;
+
+    box-shadow:
+        0 0 0 3px rgba(22, 133, 220, 0.09);
+}
+
+/* =========================================================
+   ROLE SELECT
+========================================================= */
+
+#role {
+    color: #607286;
+    cursor: pointer;
+}
+
+/* =========================================================
+   PROVIDER FIELDS
+========================================================= */
+
+#providerFields {
+    grid-column: 1 / -1;
+
+    display: flex;
+    gap: 14px;
+}
+
+#providerFields select,
+#providerFields input {
+    flex: 1;
+}
+
+/* =========================================================
+   PROFILE IMAGE
+========================================================= */
+
+#profileImage {
+    cursor: pointer;
+
+    padding: 5px 8px;
+
+    color: #718093;
+
+    background: #f9fbfd;
+}
+
+/* File button */
+
+#profileImage::file-selector-button {
+    border: none;
+
+    background: #e8f3ff;
+
+    color: #1475c9;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    padding: 7px 11px;
+
+    border-radius: 6px;
+
+    margin-right: 7px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   PASSWORD
+========================================================= */
+
+#password {
+    width: 100%;
+}
+
+/* =========================================================
+   SIGN UP BUTTON
+========================================================= */
+
+.auth-container button {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    height: 43px;
+
+    margin-top: 4px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #0969d8,
+        #1598df
+    );
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.auth-container button:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(9, 105, 216, 0.22);
+}
+
+.auth-container button:active {
+    transform: translateY(0);
+}
+
+/* =========================================================
+   LOGIN SWITCH
+========================================================= */
+
+.auth-container .switch {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 17px auto 0;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: #7b8998;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 9px;
+}
+
+/* =========================================================
+   LOGIN BUTTON
+   EXACT SAME WIDTH + HEIGHT AS SIGN UP
+========================================================= */
+
+.auth-container .switch a {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 43px;
+
+    padding: 0 20px;
+
+    border-radius: 8px;
+
+    background: linear-gradient(
+        135deg,
+        #0969d8,
+        #1598df
+    );
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.auth-container .switch a:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 8px 20px rgba(9, 105, 216, 0.22);
+}
+
+.auth-container .switch a:active {
+    transform: translateY(0);
+}
+
+/* =========================================================
+   LAPTOP / SMALL HEIGHT
+========================================================= */
+
+@media (max-height: 720px) {
+
+    body {
+        overflow: hidden;
+    }
+
+    .auth-container {
+        height: 92vh;
+
+        margin: 4vh auto;
+
+        padding: 25px 45px;
+    }
+
+    .auth-container h2 {
+        font-size: 26px;
+
+        margin-bottom: 4px;
+    }
+
+    .auth-container > p {
+        font-size: 12px;
+
+        margin-bottom: 15px;
+    }
+
+    .auth-container form {
+        gap: 7px 12px;
+    }
+
+    .auth-container input,
+    .auth-container select {
+        height: 37px;
+
+        font-size: 12px;
+    }
+
+    .auth-container input::placeholder {
+        font-size: 12px;
+    }
+
+    .auth-container button {
+        height: 38px;
+
+        font-size: 13px;
+    }
+
+    .auth-container .switch {
+        margin-top: 10px;
+
+        font-size: 11px;
+
+        gap: 7px;
+    }
+
+    .auth-container .switch a {
+        height: 38px;
+
+        font-size: 13px;
+    }
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        overflow: auto;
+    }
+
+    .auth-container {
+        width: 94%;
+
+        height: auto;
+
+        margin: 30px auto;
+
+        padding: 30px 25px;
+    }
+
+    .auth-container form {
+        grid-template-columns: 1fr;
+    }
+
+    #providerFields {
+        grid-column: auto;
+
+        flex-direction: column;
+    }
+
+    .auth-container button {
+        grid-column: auto;
+    }
+
+    .auth-container .switch a {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+    .auth-container {
+        padding: 25px 18px;
+
+        border-radius: 14px;
+    }
+
+    .auth-container h2 {
+        font-size: 24px;
+    }
+
+    .auth-container input,
+    .auth-container select {
+        height: 40px;
+    }
+
+    .auth-container .switch a {
+        height: 40px;
+
+        font-size: 13px;
+    }
+}

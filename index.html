@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FixItNow</title>
+
+    <link rel="stylesheet" href="css/index.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            <span>FixItNow</span>
+        </div>
+
+        <nav>
+
+            <a href="login.html" id="loginLink">Login</a>
+
+            <a href="signup.html" id="signupLink" class="btn">
+                Sign Up
+            </a>
+
+            <a href="#" id="logoutBtn" style="display:none;">
+                Logout
+            </a>
+
+            <a href="notifications.html" id="notificationLink" class="notification-wrapper">
+
+                <i class="fa-solid fa-bell"></i>
+
+                <span id="notificationCount" class="notification-count">
+                </span>
+
+            </a>
+
+            <a href="messages.html" class="notification-wrapper">
+
+                <i class="fa-solid fa-comments"></i>
+
+                <span id="messageCount" class="notification-count">
+                </span>
+
+            </a>
+
+            <a href="#" id="dashboardLink" class="notification-wrapper" style="display:none;">
+
+                <i class="fa-solid fa-table-columns"></i>
+
+            </a>
+
+            <a href="admin-profile.html" id="adminLink" class="notification-wrapper" style="display:none !important;">
+                <i class="fa-solid fa-user-shield"></i>
+            </a>
+
+            <a href="community.html" class="notification-wrapper">
+
+                <i class="fa-solid fa-users"></i>
+
+            </a>
+
+            <a href="my-profile.html" class="notification-wrapper">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+
+        <div class="hero-left">
+
+            <!-- <span class="hero-tag">
+
+                ⭐ India's Most Trusted Home Service Platform
+
+            </span> -->
+
+            <h1>
+
+                Home Services
+
+                <span>At Your Doorstep</span>
+
+            </h1>
+
+            <p>
+
+                Book trusted electricians, plumbers,
+                mechanics, tutors, painters and many
+                more professionals in less than 60 seconds.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#services" class="primary-btn">
+
+                    Book a Service
+
+                </a>
+
+                <a href="signup.html" class="secondary-btn">
+
+                    Become a Provider
+
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+
+                    <h2>10K+</h2>
+
+                    <span>Happy Customers</span>
+
+                </div>
+
+                <div>
+
+                    <h2>500+</h2>
+
+                    <span>Verified Experts</span>
+
+                </div>
+
+                <div>
+
+                    <h2>4.9★</h2>
+
+                    <span>Average Rating</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <img src="assets/hero/mechanic.png" alt="FixItNow">
+
+        </div>
+
+    </section>
+
+    <!-- ================= SEARCH ================= -->
+
+    <section class="search-section">
+
+        <div class="search-container">
+
+            <h2>
+
+                Find Trusted Professionals Near You
+
+            </h2>
+
+            <p>
+
+                Search thousands of verified professionals.
+
+            </p>
+
+            <div class="search-box">
+
+                <input type="text" placeholder="Search Electrician, Mechanic, Tutor...">
+
+                <button>
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+
+    <section id="services" class="services-section">
+
+        <div class="section-title">
+
+            <h2>
+
+                Popular Services
+
+            </h2>
+
+            <p>
+
+                Choose a service and get professionals instantly.
+
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <a href="services/service.html?type=Electrician" class="service-card">
+
+                <img src="assets/services/electrician.jpg">
+
+                <h3>Electrician</h3>
+
+                <p>Installation • Repair • Wiring</p>
+
+            </a>
+
+            <a href="services/service.html?type=Plumber" class="service-card">
+
+                <img src="assets/services/plumber.jpg">
+
+                <h3>Plumber</h3>
+
+                <p>Leakage • Pipes • Bathroom</p>
+
+            </a>
+
+            <a href="services/service.html?type=Mechanic" class="service-card">
+
+                <img src="assets/services/mechanic.jpg">
+
+                <h3>Mechanic</h3>
+
+                <p>Bike • Car • Emergency</p>
+
+            </a>
+
+            <a href="services/service.html?type=Tutor" class="service-card">
+
+                <img src="assets/services/tutor.jpg">
+
+                <h3>Tutor</h3>
+
+                <p>School • College • Competitive</p>
+
+            </a>
+
+            <a href="services/service.html?type=Painter" class="service-card">
+
+                <img src="assets/services/painter.jpg">
+
+                <h3>Painter</h3>
+
+                <p>Home • Office • Interior</p>
+
+            </a>
+
+            <a href="services/service.html?type=Carpenter" class="service-card">
+
+                <img src="assets/services/carpenter.jpg">
+
+                <h3>Carpenter</h3>
+
+                <p>Furniture • Wood Work</p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ================= WHY CHOOSE US ================= -->
+
+    <section class="why-us">
+
+        <div class="section-title">
+
+            <h2>Why Choose FixItNow?</h2>
+
+            <p>Fast, trusted and affordable home services.</p>
+
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+
+                <i class="fa-solid fa-user-check"></i>
+
+                <h3>Verified Professionals</h3>
+
+                <p>
+                    Every provider is identity verified before joining our platform.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <i class="fa-solid fa-bolt"></i>
+
+                <h3>Instant Booking</h3>
+
+                <p>
+                    Book a professional within seconds anytime, anywhere.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+                <h3>Safe & Secure</h3>
+
+                <p>
+                    Secure payments and trusted customer support 24×7.
+                </p>
+
+            </div>
+
+            <div class="why-card">
+
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                <h3>Affordable Pricing</h3>
+
+                <p>
+                    No hidden charges. Transparent pricing for every service.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ================= TRUSTED PROFESSIONALS ================= -->
+
+    <section class="providers-section">
+
+        <div class="section-title">
+
+            <h2>Meet Our Top Professionals</h2>
+
+            <p>Verified experts trusted by thousands of customers.</p>
+
+        </div>
+
+        <div class="providers-grid">
+
+            <div class="provider-card">
+
+                <img src="assets/providers/provider1.jpg" alt="Electrician">
+
+                <h3>Rahul Sharma</h3>
+
+                <span>Electrician</span>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>250+ Jobs Completed</p>
+
+            </div>
+
+            <div class="provider-card">
+
+                <img src="assets/providers/provider2.jpg" alt="Plumber">
+
+                <h3>Amit Verma</h3>
+
+                <span>Plumber</span>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>300+ Jobs Completed</p>
+
+            </div>
+
+            <div class="provider-card">
+
+                <img src="assets/providers/provider3.jpg" alt="Mechanic">
+
+                <h3>Rakesh Patel</h3>
+
+                <span>Mechanic</span>
+
+                <div class="rating">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>180+ Jobs Completed</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= TESTIMONIALS ================= -->
+
+    <section class="testimonials">
+
+        <div class="section-title">
+
+            <h2>What Our Customers Say</h2>
+
+            <p>Thousands of happy customers trust FixItNow every day.</p>
+
+        </div>
+
+        <div class="testimonial-grid">
+
+            <div class="testimonial-card">
+
+                <img src="assets/testimonials/customer1.jpg" alt="Customer">
+
+                <h3>Neha Gupta</h3>
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    "Booked an electrician within 10 minutes.
+                    Amazing experience. Highly recommended!"
+                </p>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <img src="assets/testimonials/customer2.jpg" alt="Customer">
+
+                <h3>Rahul Mehta</h3>
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    "Professional plumber arrived on time and fixed everything perfectly."
+                </p>
+
+            </div>
+
+            <div class="testimonial-card">
+
+                <img src="assets/testimonials/customer3.jpg" alt="Customer">
+
+                <h3>Anjali Sharma</h3>
+
+                <div class="stars">
+                    ⭐⭐⭐⭐⭐
+                </div>
+
+                <p>
+                    "Very easy booking process and affordable pricing.
+                    I'll definitely use FixItNow again."
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ================= CALL TO ACTION ================= -->
+
+    <section class="cta-section">
+
+        <div class="cta-content">
+
+            <h2>
+
+                Need Help Today?
+
+            </h2>
+
+            <p>
+
+                Book trusted professionals in less than 60 seconds.
+
+                Fast • Reliable • Affordable
+
+            </p>
+
+            <div class="cta-buttons">
+
+                <a href="#services" class="primary-btn">
+
+                    Book a Service
+
+                </a>
+
+                <a href="signup.html" class="secondary-btn">
+
+                    Join as Provider
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ================= FAQ ================= -->
+
+    <section class="faq-section">
+
+        <div class="section-title">
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p>Everything you need to know.</p>
+
+        </div>
+
+        <div class="faq-container">
+
+            <div class="faq-item">
+
+                <h3>How do I book a service?</h3>
+
+                <p>
+                    Simply choose a service, select a provider and confirm your booking.
+                </p>
+
+            </div>
+
+            <div class="faq-item">
+
+                <h3>Are professionals verified?</h3>
+
+                <p>
+                    Yes. Every provider goes through identity verification before joining.
+                </p>
+
+            </div>
+
+            <div class="faq-item">
+
+                <h3>Can I cancel a booking?</h3>
+
+                <p>
+                    Yes. Bookings can be cancelled according to our cancellation policy.
+                </p>
+
+            </div>
+
+            <div class="faq-item">
+
+                <h3>How do payments work?</h3>
+
+                <p>
+                    Secure online payment or cash after service completion.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- Logo -->
+
+            <div class="footer-column">
+
+                <h2 class="footer-logo">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                    FixItNow
+                </h2>
+
+                <p>
+                    India's trusted platform for booking verified home service professionals.
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+
+            <div class="footer-column">
+
+                <h3>Quick Links</h3>
+
+                <a href="#">Home</a>
+
+                <a href="#services">Services</a>
+
+                <a href="community.html">Community</a>
+
+                <a href="profile.html">Profile</a>
+
+            </div>
+
+            <!-- Services -->
+
+            <div class="footer-column">
+
+                <h3>Services</h3>
+
+                <a href="#">Electrician</a>
+
+                <a href="#">Plumber</a>
+
+                <a href="#">Mechanic</a>
+
+                <a href="#">Tutor</a>
+
+            </div>
+
+            <!-- Contact -->
+
+            <div class="footer-column">
+
+                <h3>Contact</h3>
+
+                <p>📧 support@fixitnow.com</p>
+
+                <p>📞 +91 9876543210</p>
+
+                <p>📍 Bhopal, India</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-social">
+
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+            <a href="#"><i class="fab fa-instagram"></i></a>
+
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+            <a href="#"><i class="fab fa-twitter"></i></a>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 FixItNow. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         APP JS
+    ========================== -->
+
+    <script type="module">
+
+        import {
+            setupAuthButton
+        }
+            from "./js/app.js";
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                setupAuthButton();
+
+            }
+        );
+
+    </script>
+
+    <!-- =========================
+         DASHBOARD + ADMIN CONTROL
+    ========================== -->
+
+
+
+    <!-- =========================
+         REALTIME COUNTS
+    ========================== -->
+
+    <script type="module">
+
+        import { db }
+            from "./js/firebase.js";
+
+        import {
+
+            collection,
+            query,
+            where,
+            onSnapshot
+
+        }
+
+            from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                const loggedUser =
+                    JSON.parse(
+                        sessionStorage.getItem(
+                            "loggedInUser"
+                        )
+                    );
+
+                if (!loggedUser) return;
+
+                /* =========================
+                   NOTIFICATION COUNT
+                ========================= */
+
+                const notificationCount =
+                    document.getElementById(
+                        "notificationCount"
+                    );
+
+                const notificationQuery =
+                    query(
+
+                        collection(
+                            db,
+                            "notifications"
+                        ),
+
+                        where(
+                            "to",
+                            "==",
+                            String(
+                                loggedUser.email
+                            )
+                                .trim()
+                        ),
+
+                        where(
+                            "read",
+                            "==",
+                            false
+                        )
+
+                    );
+
+                onSnapshot(
+                    notificationQuery,
+                    (snapshot) => {
+
+                        const count =
+                            snapshot.size;
+
+                        if (count > 0) {
+
+                            notificationCount.style.display =
+                                "flex";
+
+                            notificationCount.innerText =
+                                count;
+
+                        }
+
+                        else {
+
+                            notificationCount.style.display =
+                                "none";
+
+                        }
+
+                    }
+                );
+
+                /* =========================
+                   MESSAGE COUNT
+                ========================= */
+
+                const messageCount =
+                    document.getElementById(
+                        "messageCount"
+                    );
+
+                const conversationQuery =
+                    query(
+
+                        collection(
+                            db,
+                            "users",
+                            loggedUser.email,
+                            "conversations"
+                        )
+
+                    );
+
+                onSnapshot(
+                    conversationQuery,
+                    (snapshot) => {
+
+                        let unread = 0;
+
+                        snapshot.forEach((doc) => {
+
+                            const data =
+                                doc.data();
+
+                            unread +=
+                                data.unread || 0;
+
+                        });
+
+                        if (unread > 0) {
+
+                            messageCount.style.display =
+                                "flex";
+
+                            messageCount.innerText =
+                                unread;
+
+                        }
+
+                        else {
+
+                            messageCount.style.display =
+                                "none";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const dashboardLink = document.getElementById("dashboardLink");
+            const adminLink = document.getElementById("adminLink");
+
+            // SECURITY DEFAULT:
+            // Hide both before checking the logged-in user
+            if (dashboardLink) {
+                dashboardLink.style.setProperty("display", "none", "important");
+            }
+
+            if (adminLink) {
+                adminLink.style.setProperty("display", "none", "important");
+            }
+
+            const loggedUser = JSON.parse(
+                sessionStorage.getItem("loggedInUser")
+            );
+
+            // No login = nothing shown
+            if (!loggedUser) return;
+
+            const role = String(loggedUser.role || "")
+                .trim()
+                .toLowerCase();
+
+            // USER
+            if (role === "user") {
+
+                dashboardLink.style.setProperty(
+                    "display",
+                    "flex",
+                    "important"
+                );
+
+                dashboardLink.href = "user.html";
+            }
+
+            // PROVIDER
+            else if (role === "provider") {
+
+                dashboardLink.style.setProperty(
+                    "display",
+                    "flex",
+                    "important"
+                );
+
+                dashboardLink.href = "provider-dashboard.html";
+            }
+
+            // ADMIN ONLY
+            else if (role === "admin") {
+
+                adminLink.style.setProperty(
+                    "display",
+                    "flex",
+                    "important"
+                );
+            }
+
+        });
+    </script>
+    <!-- =========================
+         AI BUTTON
+    ========================== -->
+
+    <a href="ai-assistant.html" class="ai-float-btn">
+
+        🤖
+
+    </a>
+
+
+
+</body>
+
+</html>

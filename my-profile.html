@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | FixItNow</title>
+
+    <link rel="stylesheet" href="css/my-profile.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            FixItNow
+        </div>
+
+        <nav>
+
+            <a href="index.html" class="home-btn">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= PROFILE PAGE ================= -->
+
+    <main class="profile-page">
+
+        <section class="profile-card">
+
+            <!-- LEFT PROFILE -->
+
+            <div class="profile-left">
+
+                <div class="profile-image-wrapper">
+
+                    <div id="profileImage" class="profile-image">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                </div>
+
+                <h1 id="profileName">
+                    User
+                </h1>
+
+                <p id="profileRole" class="role">
+                    User
+                </p>
+
+            </div>
+
+
+            <!-- RIGHT DETAILS -->
+
+            <div class="profile-right">
+
+                <div class="section-title">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <h2>Personal Information</h2>
+                </div>
+
+
+                <div class="info-grid">
+
+                    <div class="info-box">
+
+                        <span class="label">
+                            <i class="fa-solid fa-user"></i>
+                            Full Name
+                        </span>
+
+                        <strong id="name">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span class="label">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Area
+                        </span>
+
+                        <strong id="area">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span class="label">
+                            <i class="fa-solid fa-envelope"></i>
+                            Email
+                        </span>
+
+                        <strong id="email">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span class="label">
+                            <i class="fa-solid fa-phone"></i>
+                            Phone
+                        </span>
+
+                        <strong id="phone">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span class="label">
+                            <i class="fa-solid fa-id-badge"></i>
+                            Account Type
+                        </span>
+
+                        <strong id="role">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box provider-info" id="providerInfo">
+
+                        <span class="label">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            Service
+                        </span>
+
+                        <strong id="service">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box provider-info" id="experienceInfo">
+
+                        <span class="label">
+                            <i class="fa-solid fa-briefcase"></i>
+                            Experience
+                        </span>
+
+                        <strong id="experience">
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="profile-actions">
+
+                    <a href="edit-profile.html" class="action-btn edit-btn">
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Profile
+                    </a>
+
+
+                    <a href="user.html" id="bookingBtn" class="action-btn booking-btn">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        My Bookings
+                    </a>
+
+
+                    <button id="logoutBtn" class="action-btn logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script type="module" src="js/my-profile.js"></script>
+
+</body>
+
+</html>

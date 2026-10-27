@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        ProHub | FixItNow
+    </title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/provider-dashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body class="dashboard-body">
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            FixItNow
+
+        </div>
+
+        <div class="nav-right">
+
+            <a href="index.html">
+
+                <i class="fa-solid fa-house"></i>
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- =========================
+         MAIN CONTAINER
+    ========================== -->
+
+    <section class="dashboard-container">
+
+        <!-- =========================
+             HERO SECTION
+        ========================== -->
+
+        <div class="hero-section">
+
+            <div class="hero-left">
+
+                <span class="welcome-badge">
+                    ⭐ Professional Workspace
+                </span>
+
+                <h1>
+                    Welcome Back,
+                    <span id="providerName">
+                        Professional
+                    </span>
+                    👋
+                </h1>
+
+                <p>
+
+                    Manage bookings, chat with clients,
+                    complete jobs and grow your business
+                    with FixItNow.
+
+                </p>
+
+                <div class="hero-tags">
+
+                    <span>
+                        ⚡ Fast Service
+                    </span>
+
+                    <span>
+                        ✔ Verified
+                    </span>
+
+                    <span>
+                        💬 Live Chat
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="hero-right">
+
+                <div class="provider-profile-card">
+
+                    <div id="providerImage" class="provider-image">
+                    </div>
+
+                    <h3 id="providerService">
+                        Electrician
+                    </h3>
+
+                    <p id="providerArea">
+                        📍 Area
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             STATS
+        ========================== -->
+
+        <div class="dashboard-stats">
+
+            <!-- TOTAL -->
+
+            <div class="dash-card">
+
+                <div class="dash-icon icon-bookings">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                </div>
+
+                <h2 id="totalBookings">
+                    0
+                </h2>
+
+                <p>
+                    Total Bookings
+                </p>
+
+            </div>
+
+            <!-- PENDING -->
+
+            <div class="dash-card">
+
+                <div class="dash-icon icon-pending">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                </div>
+
+                <h2 id="pendingBookings">
+                    0
+                </h2>
+
+                <p>
+                    Pending Requests
+                </p>
+
+            </div>
+
+            <!-- COMPLETED -->
+
+            <div class="dash-card">
+
+                <div class="dash-icon icon-complete">
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                </div>
+
+                <h2 id="completedBookings">
+                    0
+                </h2>
+
+                <p>
+                    Completed Jobs
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             BOOKINGS
+        ========================== -->
+
+        <div class="bookings-section">
+
+            <div class="section-top">
+
+                <h2>
+                    📦 Recent Booking Requests
+                </h2>
+
+                <span class="live-badge">
+
+                    ● LIVE
+
+                </span>
+
+            </div>
+
+            <div id="bookingList" class="booking-list">
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         JS
+    ========================== -->
+
+    <script type="module" src="js/provider-dashboard.js"></script>
+
+</body>
+
+</html>

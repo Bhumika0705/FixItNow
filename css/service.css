@@ -1,0 +1,909 @@
+/* =========================================================
+   FIXITNOW - SERVICES PAGE
+   Compact 3-CARD layout + Light Modern Blue Theme
+========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+
+    /* LIGHT BACKGROUND */
+    background:
+        linear-gradient(
+            135deg,
+            #f5faff 0%,
+            #eaf4ff 45%,
+            #f8fbff 100%
+        );
+
+    min-height: 100vh;
+    color: #0f2747;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    height: 58px;
+
+    background: #ffffff;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 38px;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+
+    border-bottom: 1px solid #dbeafe;
+
+    box-shadow:
+        0 3px 12px rgba(30, 90, 150, 0.10);
+}
+
+.logo {
+    color: #145a9c;
+
+    font-size: 27px;
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+}
+
+.home-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #145a9c;
+
+    background: #eaf4ff;
+
+    border-radius: 50%;
+
+    font-size: 19px;
+
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.home-icon:hover {
+    background: #d8ebff;
+    color: #0b4d8a;
+
+    transform: scale(1.06);
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+    width: 100%;
+
+    padding: 16px 30px 22px;
+
+    min-height: calc(100vh - 58px);
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+#title {
+    text-align: center;
+
+    font-size: 36px;
+
+    line-height: 1.15;
+
+    margin: 4px 0 14px;
+
+    color: #0b2948;
+
+    font-weight: 800;
+}
+
+
+/* =========================================================
+   SEARCH BOX
+========================================================= */
+
+.search-box {
+    display: block;
+
+    width: 420px;
+    max-width: 90%;
+
+    height: 44px;
+
+    margin: 0 auto 12px;
+
+    padding: 10px 17px;
+
+    border-radius: 24px;
+
+    border: 1px solid #b9d4ec;
+
+    background: #ffffff;
+
+    color: #173b5f;
+
+    font-size: 14px;
+
+    outline: none;
+
+    box-shadow:
+        0 5px 16px rgba(35, 91, 140, 0.08);
+
+    transition: 0.25s ease;
+}
+
+.search-box:focus {
+    border-color: #4f8fc5;
+
+    box-shadow:
+        0 5px 18px rgba(35, 91, 140, 0.14);
+}
+
+.search-box::placeholder {
+    color: #8298ad;
+}
+
+
+/* =========================================================
+   AI RECOMMEND BUTTON
+========================================================= */
+
+.recommend-btn {
+    margin: 0 auto 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 22px;
+
+    border: none;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4b79b8,
+            #6d8fca
+        );
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 16px rgba(55, 95, 145, 0.20);
+
+    transition: 0.25s ease;
+}
+
+.recommend-btn:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 9px 20px rgba(55, 95, 145, 0.25);
+}
+
+
+/* =========================================================
+   SERVICES GRID
+   EXACTLY 3 CARDS PER ROW
+========================================================= */
+
+.services {
+    width: 100%;
+
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   SERVICE CARD
+========================================================= */
+
+.card {
+    width: 100%;
+
+    /* LIGHT COLORED BOX */
+    background:
+        linear-gradient(
+            145deg,
+            #ffffff,
+            #f1f8ff
+        );
+
+    border: 1px solid #c9dff2;
+
+    border-radius: 17px;
+
+    padding: 15px 14px 13px;
+
+    text-align: center;
+
+    min-width: 0;
+
+    box-shadow:
+        0 6px 16px rgba(40, 90, 135, 0.10);
+
+    transition: 0.25s ease;
+
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+
+    border-color: #91b9da;
+
+    box-shadow:
+        0 10px 22px rgba(40, 90, 135, 0.15);
+}
+
+
+/* =========================================================
+   PROFILE IMAGE
+========================================================= */
+
+.card-img {
+    width: 68px;
+    height: 68px;
+
+    margin: 0 auto 8px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    border: 3px solid #d6e7f5;
+
+    box-shadow:
+        0 3px 10px rgba(40, 90, 135, 0.12);
+
+    background: #e8f3fc;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* =========================================================
+   DEFAULT AVATAR
+========================================================= */
+
+.avatar {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4d83b8,
+            #7ca9d2
+        );
+}
+
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
+
+.card h2,
+.card h3 {
+    color: #102f4e;
+
+    margin: 4px 0 5px;
+
+    font-size: 18px;
+
+    line-height: 1.2;
+
+    font-weight: 700;
+}
+
+.card p {
+    color: #536b80;
+
+    font-size: 12px;
+
+    margin: 4px 0;
+
+    line-height: 1.35;
+}
+
+
+/* =========================================================
+   RATING
+========================================================= */
+
+.service-rating {
+    color: #e49a25;
+
+    font-weight: 700;
+
+    margin-top: 6px;
+
+    font-size: 13px;
+}
+
+.review-count {
+    color: #8092a3;
+
+    font-size: 11px;
+
+    margin-top: 2px;
+}
+
+
+/* =========================================================
+   VERIFIED BADGE
+========================================================= */
+
+.verified-badge {
+    display: inline-block;
+
+    margin-top: 6px;
+
+    background: #edf8f1;
+
+    color: #23834a;
+
+    padding: 4px 9px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    border: 1px solid #c9ead5;
+}
+
+
+/* =========================================================
+   BUTTON GROUP
+========================================================= */
+
+.btn-group {
+    margin-top: 10px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 7px;
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+.btn {
+    padding: 8px 7px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 4px 9px rgba(0, 0, 0, 0.07);
+
+    white-space: nowrap;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   BUTTON COLORS
+========================================================= */
+
+.call {
+    background:
+        linear-gradient(
+            135deg,
+            #3ca86b,
+            #2d9258
+        );
+}
+
+.whatsapp {
+    background:
+        linear-gradient(
+            135deg,
+            #35b96b,
+            #25a858
+        );
+}
+
+
+/* =========================================================
+   REVIEW / PROFILE BUTTON
+========================================================= */
+
+.review {
+    grid-column: span 2;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4c83b8,
+            #6d9fca
+        );
+}
+
+
+/* =========================================================
+   AI RECOMMENDATION CARD
+========================================================= */
+
+.ai-card {
+    width: 100%;
+
+    max-width: 850px;
+
+    margin: 0 auto 18px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f4f9ff,
+            #eaf4ff
+        );
+
+    border: 1px solid #c9dff2;
+
+    box-shadow:
+        0 8px 22px rgba(40, 90, 135, 0.10);
+}
+
+
+/* =========================================================
+   AI TOP
+========================================================= */
+
+.ai-top {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   AI BADGE
+========================================================= */
+
+.ai-badge {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4d82b8,
+            #719dca
+        );
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   AI TITLE
+========================================================= */
+
+.ai-title h2 {
+    margin: 0;
+
+    color: #163653;
+
+    font-size: 18px;
+}
+
+.ai-title p {
+    margin: 3px 0 0;
+
+    color: #61798e;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   AI PROVIDER
+========================================================= */
+
+.ai-provider {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+.ai-provider-left {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   AI AVATAR
+========================================================= */
+
+.ai-avatar {
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background: #4d82b8;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 21px;
+
+    font-weight: 700;
+}
+
+.ai-avatar img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   AI DETAILS
+========================================================= */
+
+.ai-details h3 {
+    margin: 0;
+
+    color: #173653;
+
+    font-size: 16px;
+}
+
+.ai-details p {
+    margin: 3px 0;
+
+    color: #5f7589;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   AI REASONS
+========================================================= */
+
+.ai-reasons {
+    margin-top: 12px;
+
+    display: grid;
+
+    gap: 7px;
+}
+
+.ai-reason {
+    padding: 8px 11px;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #28455f;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    border: 1px solid #dceaf6;
+}
+
+
+/* =========================================================
+   AI VIEW BUTTON
+========================================================= */
+
+.ai-view-btn {
+    padding: 9px 16px;
+
+    border-radius: 9px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4c83b8,
+            #6d9fca
+        );
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+/* Tablet */
+@media (max-width: 950px) {
+
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+
+        max-width: 700px;
+    }
+
+    .page {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .navbar {
+        height: 55px;
+
+        padding: 0 18px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .home-icon {
+        width: 36px;
+        height: 36px;
+
+        font-size: 17px;
+    }
+
+    .page {
+        padding: 14px 12px 20px;
+    }
+
+    #title {
+        font-size: 29px;
+
+        margin-bottom: 12px;
+    }
+
+    .search-box {
+        width: 100%;
+
+        max-width: 100%;
+
+        height: 42px;
+
+        margin-bottom: 10px;
+    }
+
+    .recommend-btn {
+        padding: 9px 17px;
+
+        font-size: 13px;
+
+        margin-bottom: 14px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        max-width: 400px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    .card-img {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL LAPTOP / SCREEN HEIGHT CONTROL
+   Keeps the main service cards compact.
+========================================================= */
+
+@media (min-width: 951px) and (max-height: 800px) {
+
+    .page {
+        padding-top: 10px;
+        padding-bottom: 15px;
+    }
+
+    #title {
+        font-size: 32px;
+
+        margin-bottom: 10px;
+    }
+
+    .search-box {
+        height: 40px;
+
+        margin-bottom: 9px;
+    }
+
+    .recommend-btn {
+        padding: 8px 20px;
+
+        margin-bottom: 13px;
+    }
+
+    .services {
+        gap: 13px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card-img {
+        width: 60px;
+        height: 60px;
+
+        margin-bottom: 6px;
+    }
+
+    .card h2,
+    .card h3 {
+        font-size: 16px;
+    }
+
+    .card p {
+        font-size: 11px;
+
+        margin: 3px 0;
+    }
+
+    .service-rating {
+        font-size: 12px;
+
+        margin-top: 4px;
+    }
+
+    .btn-group {
+        margin-top: 7px;
+
+        gap: 6px;
+    }
+
+    .btn {
+        padding: 7px 5px;
+
+        font-size: 11px;
+    }
+}

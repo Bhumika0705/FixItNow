@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Profile | FixItNow</title>
+
+    <link rel="stylesheet" href="css/admin-profile.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            FixItNow Admin
+        </div>
+
+        <nav>
+            <a href="admin-dashboard.html" class="nav-btn">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= ADMIN PROFILE ================= -->
+
+    <main class="admin-page">
+
+        <section class="admin-card">
+
+            <!-- LEFT SIDE -->
+
+            <div class="admin-left">
+
+                <div class="admin-image">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+                <h1 id="adminName">
+                    Admin
+                </h1>
+
+                <p class="admin-role">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Administrator
+                </p>
+
+                <div class="secure-badge">
+                    <i class="fa-solid fa-lock"></i>
+                    Private Admin Account
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="admin-right">
+
+                <div class="section-heading">
+
+                    <div class="heading-icon">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+
+                    <div>
+                        <h2>Admin Profile</h2>
+                        <p>Manage your administrator account</p>
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATION -->
+
+                <div class="info-grid">
+
+                    <div class="info-box">
+
+                        <span>
+                            <i class="fa-solid fa-user"></i>
+                            Name
+                        </span>
+
+                        <strong id="name">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span>
+                            <i class="fa-solid fa-envelope"></i>
+                            Email
+                        </span>
+
+                        <strong id="email">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span>
+                            <i class="fa-solid fa-phone"></i>
+                            Phone
+                        </span>
+
+                        <strong id="phone">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Area
+                        </span>
+
+                        <strong id="area">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span>
+                            <i class="fa-solid fa-id-badge"></i>
+                            Account Type
+                        </span>
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Account Status
+                        </span>
+
+                        <strong class="active-status">
+                            Active
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ADMIN ACTIONS -->
+
+                <div class="admin-actions">
+
+                    <a href="admin-dashboard.html" class="action-btn dashboard-btn">
+
+                        <i class="fa-solid fa-gauge-high"></i>
+                        Admin Dashboard
+
+                    </a>
+
+
+                    <button id="logoutBtn" class="action-btn logout-btn">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        Logout
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script type="module" src="js/admin-profile.js"></script>
+
+</body>
+
+</html>

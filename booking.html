@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book Service | FixItNow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/booking.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+</head>
+
+<body class="booking-page">
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            FixItNow
+        </div>
+
+        <nav>
+
+            <a href="index.html" class="home-icon">
+                <i class="fa-solid fa-house"></i>
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- CONTAINER -->
+
+    <div class="booking-container">
+
+        <!-- LEFT -->
+
+        <div class="booking-left">
+
+            <h1>
+                Book Service
+            </h1>
+
+            <p class="booking-subtitle">
+                Fast, trusted & verified professionals near you
+            </p>
+
+            <!-- FORM -->
+
+            <div class="booking-form">
+
+                <input type="text" id="customerName" placeholder="Your Full Name">
+
+                <input type="text" id="customerPhone" placeholder="Phone Number">
+
+                <div class="address-section">
+
+                    <label class="input-label">
+
+                        Service Address
+
+                    </label>
+
+                    <div class="address-box">
+
+                        <input type="text" id="customerAddress" placeholder="Enter full service address">
+
+                        <button type="button" id="detectLocationBtn">
+
+                            <i class="fa-solid fa-location-crosshairs"></i>
+
+                            Use Current Location
+
+                        </button>
+
+                    </div>
+
+                    <small id="locationStatus">
+
+                        You can type manually or use current location
+
+                    </small>
+
+                </div>
+                <input type="date" id="bookingDate">
+
+                <select id="bookingTime">
+
+                    <option>
+                        Select Preferred Time
+                    </option>
+
+                    <option>
+                        Morning (8AM - 12PM)
+                    </option>
+
+                    <option>
+                        Afternoon (12PM - 4PM)
+                    </option>
+
+                    <option>
+                        Evening (4PM - 8PM)
+                    </option>
+
+                </select>
+
+                <select id="urgency">
+
+                    <option>
+                        Select Priority
+                    </option>
+
+                    <option>
+                        Normal Service
+                    </option>
+
+                    <option>
+                        Urgent Service ⚡
+                    </option>
+
+                </select>
+
+                <textarea id="problem" placeholder="Describe your problem..."></textarea>
+
+                <button id="confirmBooking">
+
+                    <i class="fa-solid fa-calendar-check"></i>
+
+                    Confirm Booking
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="booking-right">
+
+            <div class="provider-card">
+
+                <div id="providerImage" class="provider-image">
+                </div>
+
+                <h2 id="providerName"></h2>
+
+                <p id="providerService"></p>
+
+                <p id="providerArea"></p>
+
+                <div class="booking-tags">
+
+                    <span>
+                        ⭐ Top Rated
+                    </span>
+
+                    <span>
+                        ✔ Verified
+                    </span>
+
+                    <span>
+                        ⚡ Fast Response
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- PRICE -->
+
+            <div class="price-box">
+
+                <h3>
+                    Estimated Charges
+                </h3>
+
+                <div class="price-row">
+                    <span>Service Charge</span>
+                    <span>₹199</span>
+                </div>
+
+                <div class="price-row">
+                    <span>Visiting Fee</span>
+                    <span>₹49</span>
+                </div>
+
+                <div class="price-row total">
+                    <span>Total</span>
+                    <span>₹248</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="./js/booking.js"></script>
+
+</body>
+
+</html>

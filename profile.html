@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Profile | FixItNow</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+</head>
+
+<body class="dark-body">
+
+    <!-- ✅ NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            FixItNow
+        </div>
+
+        <nav>
+
+            <a href="index.html" class="home-icon">
+
+                <i class="fa-solid fa-house"></i>
+
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- ✅ PROFILE -->
+    <div class="profile-container">
+
+        <!-- ✅ CARD -->
+        <div class="profile-card">
+
+            <!-- IMAGE -->
+            <div id="profileImage" class="profile-img">
+
+                P
+
+            </div>
+
+            <!-- DETAILS -->
+            <h2 id="name"></h2>
+
+            <p id="area"></p>
+
+            <p id="service"></p>
+
+            <p id="experience"></p>
+
+            <p id="email"></p>
+
+            <p id="phone"></p>
+
+            <!-- BUTTONS -->
+            <div class="profile-buttons">
+
+                <!-- CALL -->
+                <a id="callBtn" class="call-btn">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    Call
+
+                </a>
+
+                <!-- CHAT -->
+                <a id="chatBtn" class="whatsapp-btn">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                    Chat
+
+                </a>
+
+            </div>
+            <button id="bookBtn" class="book-btn">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                Book Service
+
+            </button>
+
+            <!-- EDIT -->
+            <button id="editBtn" class="edit-btn" onclick="goToEdit()">
+
+                <i class="fa-solid fa-pen"></i>
+
+                Edit Profile
+
+            </button>
+
+        </div>
+
+        <!-- ⭐ REVIEWS -->
+        <div class="review-section">
+
+            <h3>
+                Ratings & Reviews
+            </h3>
+
+            <!-- AVG -->
+            <div class="avg-rating">
+
+                ⭐ <span id="avgRating">0</span>/5
+
+            </div>
+
+
+            <!-- STARS -->
+            <div class="stars" id="stars">
+
+                <span data-value="1">★</span>
+                <span data-value="2">★</span>
+                <span data-value="3">★</span>
+                <span data-value="4">★</span>
+                <span data-value="5">★</span>
+
+            </div>
+
+            <!-- REVIEW TEXT -->
+            <textarea id="reviewText" placeholder="Write your review..."></textarea>
+
+            <!-- BUTTON -->
+            <button id="submitReview">
+
+                Submit Review
+
+            </button>
+
+            <!-- REVIEWS -->
+            <div id="reviewsList"></div>
+
+        </div>
+
+    </div>
+    <!-- BOOKING MODAL -->
+
+    <div class="booking-modal" id="bookingModal">
+
+        <div class="booking-box">
+
+            <h2>
+                Book Service
+            </h2>
+
+            <input type="text" id="bookingName" placeholder="Your Name">
+
+            <input type="date" id="bookingDate">
+
+            <textarea id="bookingProblem" placeholder="Describe your problem..."></textarea>
+
+            <div class="booking-actions">
+
+                <button id="confirmBooking">
+                    Confirm
+                </button>
+
+                <button id="closeBooking">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- JS -->
+    <script type="module" src="js/profile.js"></script>
+
+</body>
+
+</html>

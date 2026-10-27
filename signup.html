@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | FixItNow</title>
+
+    <link rel="stylesheet" href="css/signup.css">
+
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <h2>Create Account</h2>
+
+        <p>
+            Join FixItNow
+        </p>
+
+        <!-- ✅ SIGNUP FORM -->
+        <form onsubmit="signup(event)">
+
+            <!-- NAME -->
+            <input id="name" placeholder="Full Name" required />
+
+            <!-- AREA -->
+            <input id="area" placeholder="Area" required />
+
+            <!-- PHONE -->
+            <input id="phone" placeholder="Phone Number" required />
+
+            <!-- EMAIL -->
+            <input id="email" type="email" placeholder="Email" required />
+
+            <!-- ✅ ROLE -->
+            <select id="role" required>
+
+                <option value="">
+                    Select Role
+                </option>
+
+                <option value="user">
+                    User
+                </option>
+
+                <option value="provider">
+                    Service Provider
+                </option>
+
+            </select>
+
+            <!-- ✅ PROVIDER FIELDS -->
+            <div id="providerFields">
+
+
+
+                <!-- SERVICE -->
+                <select id="service">
+
+                    <option value="">
+                        Select Service
+                    </option>
+
+                    <option>
+                        Electrician
+                    </option>
+
+                    <option>
+                        Plumber
+                    </option>
+
+                    <option>
+                        Tutor
+                    </option>
+
+                    <option>
+                        Mechanic
+                    </option>
+
+                    <option>
+                        Painter
+                    </option>
+
+                    <option>
+                        Carpenter
+                    </option>
+
+                </select>
+
+                <!-- EXPERIENCE -->
+                <input id="experience" placeholder="Experience (years)" />
+
+            </div>
+
+            <!-- IMAGE -->
+            <input type="file" id="profileImage" accept="image/*" />
+
+            <!-- PASSWORD -->
+            <input id="password" type="password" placeholder="Password" required />
+
+            <!-- BUTTON -->
+            <button type="submit">
+                Sign Up
+            </button>
+
+        </form>
+
+        <p class="switch">
+
+            Already have an account?
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+    <!-- ✅ ROLE SCRIPT -->
+    <script>
+
+        const role =
+            document.getElementById("role");
+
+        const providerFields =
+            document.getElementById("providerFields");
+
+        /* HIDE INITIALLY */
+        providerFields.style.display =
+            "none";
+
+        /* ROLE CHANGE */
+        role.addEventListener("change", () => {
+
+            if (role.value === "provider") {
+
+                providerFields.style.display =
+                    "block";
+
+            }
+
+            else {
+
+                providerFields.style.display =
+                    "none";
+
+            }
+
+        });
+
+    </script>
+
+    <!-- ✅ SIGNUP JS -->
+    <script type="module" src="js/signup.js"></script>
+
+</body>
+
+</html>

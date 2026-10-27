@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Reviews | FixItNow</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">FixItNow</div>
+        <nav>
+            <a href="index.html">Home</a>
+        </nav>
+    </header>
+
+    <!-- Page -->
+    <section class="page">
+        <h1 id="title"></h1>
+
+        <!-- Reviews List -->
+        <div id="reviewsList"></div>
+
+        <!-- Review Form -->
+        <form class="review-form" onsubmit="addReview(event)">
+            <textarea id="reviewInput" placeholder="Write your review..."></textarea>
+            <button type="submit" class="submit-btn">Submit Review</button>
+        </form>
+    </section>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const phone = params.get("phone");
+        const name = params.get("name");
+
+        document.getElementById("title").innerText = `Reviews for ${name}`;
+
+        let reviews = JSON.parse(localStorage.getItem("reviews")) || {};
+
+        // 🔄 Render Reviews
+        function renderReviews() {
+            const container = document.getElementById("reviewsList");
+            const userReviews = reviews[phone] || [];
+
+            if (userReviews.length === 0) {
+                container.innerHTML = "<p class='empty'>No reviews yet.</p>";
+                return;
+            }
+
+            container.innerHTML = userReviews.map(r => `
+                <div class="card">
+                    <h3>${r.name}</h3>
+                    <p>${r.text}</p>
+                    <small style="color:#8b949e;">${r.date || ""}</small>
+                </div>
+            `).join("");
+        }
+
+        // ➕ Add Review
+        function addReview(e) {
+            e.preventDefault(); // 🚨 important
+
+            const input = document.getElementById("reviewInput");
+            const text = input.value.trim();
+
+            if (!text) {
+                alert("Write something!");
+                return;
+            }
+
+            const user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+            if (!user) {
+                alert("Please login first!");
+                return;
+            }
+
+            if (!reviews[phone]) reviews[phone] = [];
+
+            reviews[phone].push({
+                name: user.name,
+                text: text,
+                date: new Date().toLocaleString()
+            });
+
+            localStorage.setItem("reviews", JSON.stringify(reviews));
+
+            input.value = "";
+
+            renderReviews();
+        }
+
+        // Initial load
+        renderReviews();
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,1253 @@
+/* =========================================================
+   FIXITNOW - PROFILE PAGE
+   Light, compact, responsive service-provider profile
+   ========================================================= */
+
+/* ---------- RESET ---------- */
+
+.profile-container,
+.profile-container *,
+.navbar,
+.navbar * {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body.dark-body {
+    margin: 0;
+    min-height: 100vh;
+
+    /* LIGHT MODERN BACKGROUND */
+    background:
+        linear-gradient(135deg, #eef7ff 0%, #f8fbff 48%, #edf8f5 100%);
+
+    color: #24344d;
+
+    font-family:
+        Inter,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+body.dark-body .navbar {
+    width: 100%;
+    height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 42px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e6edf5;
+
+    box-shadow:
+        0 4px 18px rgba(39, 91, 135, 0.08);
+
+    position: relative;
+    z-index: 10;
+}
+
+
+/* LOGO */
+
+body.dark-body .navbar .logo {
+    font-size: 28px;
+    font-weight: 800;
+
+    color: #1667b1;
+
+    letter-spacing: -0.8px;
+}
+
+
+/* NAVIGATION */
+
+body.dark-body .navbar nav {
+    display: flex;
+    align-items: center;
+}
+
+
+/* HOME BUTTON */
+
+body.dark-body .navbar .home-icon {
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #eaf5ff;
+
+    color: #1269ad;
+
+    text-decoration: none;
+
+    font-size: 18px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+body.dark-body .navbar .home-icon:hover {
+    background: #1689d8;
+
+    color: #ffffff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(22, 137, 216, 0.22);
+}
+
+body.dark-body .navbar .home-icon i {
+    color: inherit;
+}
+
+
+/* =========================================================
+   MAIN PROFILE LAYOUT
+   ========================================================= */
+
+.profile-container {
+    width: min(1240px, calc(100% - 48px));
+
+    height: calc(100vh - 72px);
+
+    min-height: 500px;
+
+    margin: 0 auto;
+
+    padding: 24px 0;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(280px, 340px)
+        minmax(0, 1fr);
+
+    gap: 22px;
+
+    align-items: stretch;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   LEFT PROFILE CARD
+   ========================================================= */
+
+.profile-card {
+    min-width: 0;
+
+    height: 100%;
+
+    padding: 25px 24px 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #e3edf6;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 30px rgba(40, 92, 130, 0.10);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   PROFILE IMAGE
+   ========================================================= */
+
+.profile-img {
+    width: 92px;
+    height: 92px;
+
+    min-width: 92px;
+    min-height: 92px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(135deg, #dff2ff, #bce5fb);
+
+    border: 4px solid #ffffff;
+
+    outline: 3px solid #36a9e1;
+
+    box-shadow:
+        0 6px 18px rgba(37, 139, 194, 0.18);
+
+    color: #1269ad;
+
+    font-size: 30px;
+    font-weight: 800;
+
+    flex-shrink: 0;
+
+    margin-bottom: 18px;
+}
+
+
+/* If JS inserts an image */
+
+.profile-img img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   PROFILE NAME
+   ========================================================= */
+
+.profile-card h2 {
+    width: 100%;
+
+    margin: 0 0 8px;
+
+    color: #213b5c;
+
+    font-size: 22px;
+
+    line-height: 1.25;
+
+    font-weight: 750;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   PROFILE DETAILS
+   ========================================================= */
+
+.profile-card > p {
+    width: 100%;
+
+    margin: 0;
+
+    padding: 6px 0;
+
+    color: #63758b;
+
+    font-size: 14px;
+
+    line-height: 1.4;
+
+    text-align: left;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* AREA */
+
+#area {
+    color: #60758d;
+}
+
+
+/* SERVICE */
+
+#service {
+    color: #4c6680;
+}
+
+
+/* EXPERIENCE */
+
+#experience {
+    color: #4c6680;
+}
+
+
+/* EMAIL */
+
+#email {
+    color: #4c6680;
+}
+
+
+/* PHONE */
+
+#phone {
+    color: #4c6680;
+}
+
+
+/*
+   Icons are not present in the HTML paragraphs,
+   so don't rely on pseudo-elements for the actual
+   information. Keep the spacing clean.
+*/
+
+
+/* =========================================================
+   PROFILE BUTTONS
+   ========================================================= */
+
+.profile-buttons {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: auto;
+
+    padding-top: 15px;
+}
+
+
+/* CALL + CHAT */
+
+.profile-buttons a {
+    min-width: 0;
+
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+
+/* CALL */
+
+.call-btn {
+    background: #edf8ff;
+
+    color: #1374b7;
+
+    border: 1px solid #cceafb;
+}
+
+.call-btn:hover {
+    background: #dff3ff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(30, 137, 194, 0.13);
+}
+
+
+/* CHAT */
+
+.whatsapp-btn {
+    background: #eafaf3;
+
+    color: #15966b;
+
+    border: 1px solid #c9efdf;
+}
+
+.whatsapp-btn:hover {
+    background: #dcf7eb;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(21, 150, 107, 0.13);
+}
+
+
+/* BUTTON ICONS */
+
+.profile-buttons i {
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   BOOK SERVICE
+   ========================================================= */
+
+.book-btn {
+    width: 100%;
+
+    height: 44px;
+
+    margin-top: 10px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(135deg, #168bd2, #29a9dc);
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 17px rgba(24, 139, 210, 0.20);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.book-btn:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.03);
+
+    box-shadow:
+        0 10px 22px rgba(24, 139, 210, 0.25);
+}
+
+.book-btn i {
+    margin-right: 7px;
+}
+
+
+/* =========================================================
+   EDIT BUTTON
+   ========================================================= */
+
+.edit-btn {
+    width: 100%;
+
+    height: 38px;
+
+    margin-top: 8px;
+
+    border: 1px solid #d9e7f2;
+
+    border-radius: 10px;
+
+    background: #f7fbfe;
+
+    color: #58718a;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.edit-btn:hover {
+    background: #edf7fd;
+
+    color: #176fae;
+}
+
+
+/* =========================================================
+   RIGHT - REVIEWS
+   ========================================================= */
+
+.review-section {
+    min-width: 0;
+
+    height: 100%;
+
+    background: #ffffff;
+
+    border: 1px solid #e3edf6;
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 30px rgba(40, 92, 130, 0.10);
+
+    padding: 26px 30px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+}
+
+
+/* HEADING */
+
+.review-section h3 {
+    margin: 0 0 14px;
+
+    color: #213b5c;
+
+    font-size: 25px;
+
+    line-height: 1.2;
+
+    font-weight: 780;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   AVERAGE RATING
+   ========================================================= */
+
+.avg-rating {
+    width: fit-content;
+
+    min-height: 38px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 7px 12px;
+
+    margin-bottom: 10px;
+
+    border-radius: 10px;
+
+    background: #fff9ed;
+
+    border: 1px solid #f4e1b8;
+
+    color: #53677d;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+.avg-rating:first-letter {
+    color: #e6a82e;
+}
+
+
+/* =========================================================
+   STAR SELECTOR
+   ========================================================= */
+
+.stars {
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    margin-bottom: 12px;
+
+    flex-shrink: 0;
+}
+
+.stars span {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    color: #d5e0ea;
+
+    font-size: 23px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.stars span:hover {
+    color: #f1b83a;
+
+    transform: scale(1.12);
+}
+
+
+/*
+   JS can add active/selected if it does.
+*/
+
+.stars span.active,
+.stars span.selected {
+    color: #f1b83a;
+}
+
+
+/* =========================================================
+   REVIEW TEXTAREA
+   ========================================================= */
+
+#reviewText {
+    width: 100%;
+
+    height: 78px;
+
+    min-height: 78px;
+    max-height: 110px;
+
+    flex-shrink: 0;
+
+    resize: vertical;
+
+    padding: 13px 15px;
+
+    border: 1px solid #d9e6f0;
+
+    border-radius: 12px;
+
+    background: #fbfdff;
+
+    color: #30465d;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+#reviewText::placeholder {
+    color: #9aabba;
+}
+
+#reviewText:focus {
+    background: #ffffff;
+
+    border-color: #36a9df;
+
+    box-shadow:
+        0 0 0 3px rgba(54, 169, 223, 0.12);
+}
+
+
+/* =========================================================
+   SUBMIT REVIEW
+   ========================================================= */
+
+#submitReview {
+    width: 100%;
+
+    height: 43px;
+
+    margin-top: 9px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(135deg, #168bd2, #28a9dc);
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    box-shadow:
+        0 6px 15px rgba(22, 139, 210, 0.18);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#submitReview:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 9px 20px rgba(22, 139, 210, 0.23);
+}
+
+#submitReview:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   REVIEWS LIST
+   ========================================================= */
+
+#reviewsList {
+    width: 100%;
+
+    flex: 1;
+
+    min-height: 0;
+
+    margin-top: 15px;
+
+    padding-right: 7px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #b9d6e8 transparent;
+}
+
+
+/* REVIEW CARD
+   Works with common JS-generated review structures.
+*/
+
+#reviewsList > div,
+#reviewsList > article,
+.review-item {
+    width: 100%;
+
+    padding: 13px 14px;
+
+    margin-bottom: 9px;
+
+    background: #f8fbfe;
+
+    border: 1px solid #e2edf5;
+
+    border-radius: 12px;
+
+    color: #425970;
+
+    position: relative;
+
+    box-shadow:
+        0 3px 10px rgba(48, 91, 120, 0.045);
+}
+
+
+/* REVIEW NAME */
+
+#reviewsList strong,
+#reviewsList b,
+.review-item strong,
+.review-item b {
+    color: #243e5a;
+
+    font-size: 14px;
+
+    font-weight: 750;
+}
+
+
+/* REVIEW TEXT */
+
+#reviewsList p,
+.review-item p {
+    margin: 5px 0 0;
+
+    color: #64778b;
+
+    font-size: 13px;
+
+    line-height: 1.45;
+}
+
+
+/* REVIEW STARS */
+
+#reviewsList .stars,
+.review-item .stars {
+    margin: 5px 0 0;
+
+    gap: 2px;
+}
+
+#reviewsList .stars span,
+.review-item .stars span {
+    width: auto;
+    height: auto;
+
+    font-size: 14px;
+
+    cursor: default;
+
+    color: #efb83b;
+}
+
+
+/* SCROLLBAR */
+
+#reviewsList::-webkit-scrollbar {
+    width: 5px;
+}
+
+#reviewsList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#reviewsList::-webkit-scrollbar-thumb {
+    background: #c5ddea;
+
+    border-radius: 20px;
+}
+
+#reviewsList::-webkit-scrollbar-thumb:hover {
+    background: #9fc6dc;
+}
+
+
+/* =========================================================
+   BOOKING MODAL
+   ========================================================= */
+
+.booking-modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(30, 67, 91, 0.28);
+
+    backdrop-filter: blur(5px);
+}
+
+
+/*
+   If JS changes display to flex, this will look correct.
+*/
+
+.booking-box {
+    width: min(440px, 100%);
+
+    padding: 27px;
+
+    background: #ffffff;
+
+    border: 1px solid #e1edf5;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 25px 60px rgba(26, 67, 95, 0.20);
+}
+
+.booking-box h2 {
+    margin: 0 0 20px;
+
+    color: #213b5c;
+
+    font-size: 23px;
+}
+
+.booking-box input,
+.booking-box textarea {
+    width: 100%;
+
+    margin-bottom: 12px;
+
+    padding: 12px 14px;
+
+    border: 1px solid #d8e5ee;
+
+    border-radius: 10px;
+
+    background: #fbfdff;
+
+    color: #30465d;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    outline: none;
+}
+
+.booking-box input:focus,
+.booking-box textarea:focus {
+    border-color: #36a9df;
+
+    box-shadow:
+        0 0 0 3px rgba(54, 169, 223, 0.11);
+}
+
+.booking-box textarea {
+    min-height: 100px;
+
+    resize: vertical;
+}
+
+.booking-actions {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-top: 5px;
+}
+
+.booking-actions button {
+    height: 42px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+#confirmBooking {
+    background: #168bd2;
+
+    color: #ffffff;
+}
+
+#closeBooking {
+    background: #eef3f7;
+
+    color: #52677a;
+}
+
+
+/* =========================================================
+   RESPONSIVE - LAPTOP / SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .profile-container {
+        width: min(940px, calc(100% - 30px));
+
+        grid-template-columns:
+            270px
+            minmax(0, 1fr);
+
+        gap: 16px;
+
+        padding: 18px 0;
+    }
+
+    .profile-card {
+        padding: 20px 18px;
+    }
+
+    .profile-img {
+        width: 78px;
+        height: 78px;
+
+        min-width: 78px;
+        min-height: 78px;
+    }
+
+    .profile-card h2 {
+        font-size: 19px;
+    }
+
+    .profile-card > p {
+        font-size: 12px;
+    }
+
+    .review-section {
+        padding: 22px;
+    }
+
+    .review-section h3 {
+        font-size: 22px;
+    }
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    body.dark-body {
+        overflow-y: auto;
+    }
+
+    body.dark-body .navbar {
+        height: 64px;
+
+        padding: 0 20px;
+    }
+
+    body.dark-body .navbar .logo {
+        font-size: 24px;
+    }
+
+    .profile-container {
+        width: calc(100% - 24px);
+
+        height: auto;
+
+        min-height: auto;
+
+        padding: 15px 0 25px;
+
+        grid-template-columns: 1fr;
+
+        overflow: visible;
+    }
+
+    .profile-card {
+        height: auto;
+
+        min-height: 0;
+    }
+
+    .review-section {
+        height: 500px;
+
+        min-height: 500px;
+    }
+
+    #reviewsList {
+        min-height: 100px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    body.dark-body .navbar {
+        height: 60px;
+
+        padding: 0 15px;
+    }
+
+    body.dark-body .navbar .logo {
+        font-size: 22px;
+    }
+
+    body.dark-body .navbar .home-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .profile-container {
+        width: calc(100% - 18px);
+
+        gap: 13px;
+
+        padding: 10px 0 18px;
+    }
+
+    .profile-card {
+        padding: 18px 15px;
+
+        border-radius: 17px;
+    }
+
+    .profile-img {
+        width: 74px;
+        height: 74px;
+
+        min-width: 74px;
+        min-height: 74px;
+
+        margin-bottom: 14px;
+    }
+
+    .profile-card h2 {
+        font-size: 18px;
+    }
+
+    .profile-card > p {
+        font-size: 12px;
+
+        padding: 5px 0;
+    }
+
+    .profile-buttons {
+        gap: 7px;
+    }
+
+    .profile-buttons a {
+        height: 40px;
+
+        font-size: 13px;
+    }
+
+    .book-btn {
+        height: 42px;
+    }
+
+    .review-section {
+        height: 520px;
+
+        min-height: 520px;
+
+        padding: 19px 16px;
+
+        border-radius: 17px;
+    }
+
+    .review-section h3 {
+        font-size: 20px;
+    }
+
+    #reviewText {
+        height: 80px;
+    }
+}
+/* =========================
+   PAYMENT REVIEW MESSAGE
+========================= */
+
+.payment-review-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eef6ff, #f7fbff);
+    border: 1px solid #cfe3ff;
+    color: #24527a;
+    box-shadow: 0 5px 15px rgba(45, 110, 180, 0.08);
+}
+
+.payment-review-message i {
+    font-size: 22px;
+    color: #3b82f6;
+}
+
+.payment-review-message strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 3px;
+}
+
+.payment-review-message p {
+    margin: 0;
+    font-size: 13px;
+    color: #5f7185;
+}
+
+/* Highlight review section after payment */
+
+.review-highlight {
+    animation: reviewPulse 1s ease-in-out 3;
+}
+
+@keyframes reviewPulse {
+    0% {
+        box-shadow: 0 0 0 rgba(59, 130, 246, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 22px rgba(59, 130, 246, 0.25);
+    }
+
+    100% {
+        box-shadow: 0 0 0 rgba(59, 130, 246, 0);
+    }
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | FixItNow</title>
+
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+
+            <span>FixItNow</span>
+        </div>
+
+        <div class="admin-label">
+            ADMIN PANEL
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="admin-dashboard.html" class="active">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="admin-users.html">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="admin-providers.html">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>Providers</span>
+            </a>
+
+            <a href="admin-bookings.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Bookings</span>
+            </a>
+
+            <a href="notifications.html">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+
+            <a href="messages.html">
+                <i class="fa-solid fa-comments"></i>
+                <span>Messages</span>
+            </a>
+
+            <a href="admin-profile.html">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Admin Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Back to Website</span>
+            </a>
+
+            <button id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back, <strong id="adminName">Admin</strong></p>
+            </div>
+
+            <div class="topbar-right">
+
+                <a href="notifications.html" class="top-icon">
+                    <i class="fa-solid fa-bell"></i>
+                </a>
+
+                <a href="admin-profile.html" class="admin-profile-mini">
+
+                    <div class="admin-avatar" id="adminAvatar">
+                        A
+                    </div>
+
+                    <div class="admin-mini-info">
+                        <strong id="adminNameTop">Admin</strong>
+                        <span>Administrator</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             STATISTICS
+        ========================== -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="stat-info">
+                    <span>Total Users</span>
+                    <strong id="totalUsers">0</strong>
+                    <small>Registered users</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+
+                <div class="stat-info">
+                    <span>Service Providers</span>
+                    <strong id="totalProviders">0</strong>
+                    <small>Available providers</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div class="stat-info">
+                    <span>Total Bookings</span>
+                    <strong id="totalBookings">0</strong>
+                    <small>All service bookings</small>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+                </div>
+
+                <div class="stat-info">
+                    <span>Total Revenue</span>
+                    <strong id="totalRevenue">₹0</strong>
+                    <small>Successful payments</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SECOND ROW
+        ========================== -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- BOOKING OVERVIEW -->
+
+            <div class="dashboard-card booking-overview">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Booking Overview</h2>
+                        <p>Current booking status</p>
+                    </div>
+
+                    <i class="fa-solid fa-chart-pie header-icon"></i>
+
+                </div>
+
+
+                <div class="booking-status-grid">
+
+                    <div class="status-box pending">
+                        <strong id="pendingBookings">0</strong>
+                        <span>Pending</span>
+                    </div>
+
+                    <div class="status-box progress">
+                        <strong id="progressBookings">0</strong>
+                        <span>In Progress</span>
+                    </div>
+
+                    <div class="status-box completed">
+                        <strong id="completedBookings">0</strong>
+                        <span>Completed</span>
+                    </div>
+
+                    <div class="status-box cancelled">
+                        <strong id="cancelledBookings">0</strong>
+                        <span>Cancelled</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACTIONS -->
+
+            <div class="dashboard-card quick-actions">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Manage FixItNow</p>
+                    </div>
+
+                    <i class="fa-solid fa-bolt header-icon"></i>
+
+                </div>
+
+
+                <div class="action-grid">
+
+                    <a href="admin-users.html">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Manage Users</span>
+                    </a>
+
+                    <a href="admin-providers.html">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Manage Providers</span>
+                    </a>
+
+                    <a href="admin-bookings.html">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>View Bookings</span>
+                    </a>
+
+                    <a href="notifications.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Notifications</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             RECENT BOOKINGS
+        ========================== -->
+
+        <section class="dashboard-card recent-bookings">
+
+            <div class="card-header">
+
+                <div>
+                    <h2>Recent Bookings</h2>
+                    <p>Latest service bookings on FixItNow</p>
+                </div>
+
+                <a href="admin-bookings.html" class="view-all">
+                    View All
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Customer</th>
+                            <th>Provider</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="recentBookingsTable">
+
+                        <tr>
+                            <td colspan="6" class="loading">
+                                Loading bookings...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             SYSTEM INFORMATION
+        ========================== -->
+
+        <section class="system-card">
+
+            <div class="system-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <div>
+                <strong>Admin Control Center</strong>
+                <p>
+                    You are logged in as an administrator.
+                    Manage users, service providers and bookings from this panel.
+                </p>
+            </div>
+
+            <span class="secure-badge">
+                <i class="fa-solid fa-circle-check"></i>
+                Secure
+            </span>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script type="module" src="js/admin-dashboard.js"></script>
+
+</body>
+
+</html>
