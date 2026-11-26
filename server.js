@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 import Groq from "groq-sdk";
 import nodemailer from "nodemailer";
 import crypto from "node:crypto";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import Razorpay from "razorpay";
 
 import {
@@ -748,6 +750,54 @@ app.post("/payments/verify", async (req, res) => {
   }
 });
 
+
+// =====================================
+// SERVE FIXITNOW FRONTEND
+// =====================================
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Serve frontend folders
+app.use("/assets", express.static(path.join(__dirname, "assets")));
+app.use("/css", express.static(path.join(__dirname, "css")));
+app.use("/js", express.static(path.join(__dirname, "js")));
+app.use("/services", express.static(path.join(__dirname, "services")));
+
+// Serve homepage
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
+
+// Allow only existing frontend HTML pages
+const allowedPages = [
+  "admin-dashboard.html",
+  "admin-profile.html",
+  "ai-assistant.html",
+  "booking.html",
+  "community.html",
+  "edit-profile.html",
+  "index.html",
+  "live-map.html",
+  "location.html",
+  "login.html",
+  "messages.html",
+  "my-profile.html",
+  "notifications.html",
+  "profile.html",
+  "provider-dashboard.html",
+  "reviews.html",
+  "signup.html",
+  "user.html"
+];
+
+app.get("/:page", (req, res, next) => {
+  if (!allowedPages.includes(req.params.page)) {
+    return next();
+  }
+
+  res.sendFile(path.join(__dirname, req.params.page));
+});
 // =====================================
 // START SERVER
 // =====================================
