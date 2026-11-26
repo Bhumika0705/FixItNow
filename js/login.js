@@ -16,7 +16,7 @@ import {
 // CONFIGURATION
 // =====================================
 
-const API_BASE = "http://localhost:3001";
+const API_BASE = "";
 const RESEND_DELAY_SECONDS = 120;
 
 // =====================================
