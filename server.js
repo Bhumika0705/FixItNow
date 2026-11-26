@@ -7,6 +7,7 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Razorpay from "razorpay";
+import { Resend } from "resend";
 
 import {
   initializeApp,
@@ -20,6 +21,7 @@ import { getFirestore } from "firebase-admin/firestore";
 dotenv.config();
 
 const app = express();
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
@@ -319,32 +321,37 @@ app.post("/auth/login-start", async (req, res) => {
     });
 
     try {
-      await transporter.sendMail({
-        from: `"FixItNow" <${process.env.SMTP_USER}>`,
-        to: email,
-        subject: "Your FixItNow login verification code",
-        text:
-          `Your FixItNow verification code is ${otp}. ` +
-          "It expires in 5 minutes. Do not share this code.",
-        html: `
-          <div style="font-family:Arial,sans-serif">
-            <h2>FixItNow Login Verification</h2>
-            <p>Your one-time verification code is:</p>
-            <h1 style="letter-spacing:8px">${otp}</h1>
-            <p>This code expires in 5 minutes.</p>
-            <p>If you did not request this code, ignore this email.</p>
-          </div>
-        `
-      });
-    } catch (emailError) {
-      challenges.delete(challengeId);
+  const { data, error } = await resend.emails.send({
+    from: "FixItNow <onboarding@resend.dev>",
+    to: [email],
+    subject: "Your FixItNow login verification code",
+    text:
+      `Your FixItNow verification code is ${otp}. ` +
+      "It expires in 5 minutes. Do not share this code.",
+    html: `
+      <div style="font-family:Arial,sans-serif">
+        <h2>FixItNow Login Verification</h2>
+        <p>Your one-time verification code is:</p>
+        <h1 style="letter-spacing:8px">${otp}</h1>
+        <p>This code expires in 5 minutes.</p>
+        <p>If you did not request this code, ignore this email.</p>
+      </div>
+    `
+  });
 
-      console.error("OTP EMAIL ERROR:", emailError.message);
+  if (error) {
+    throw new Error(error.message);
+  }
 
-      return res.status(502).json({
-        message: "Unable to send the OTP email. Please try again."
-      });
-    }
+} catch (emailError) {
+  challenges.delete(challengeId);
+
+  console.error("OTP EMAIL ERROR:", emailError.message);
+
+  return res.status(502).json({
+    message: "Unable to send the OTP email. Please try again."
+  });
+}
 
     return res.json({
       message: "Verification code sent to your email.",
